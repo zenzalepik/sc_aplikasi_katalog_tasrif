@@ -1,0 +1,62 @@
+[
+    {
+        "arti": "Menulis",
+        "fiil_amr": "اُكْتُبْ",
+        "fiil_mudhari": "يَكْتُبُ",
+        "fiil_madhi": "كَتَبَ"
+    },
+    {
+        "arti": "Membaca",
+        "fiil_amr": "اِقْرَأْ",
+        "fiil_mudhari": "يَقْرَأُ",
+        "fiil_madhi": "قَرَأَ"
+    },
+    {
+        "arti": "Minum",
+        "fiil_amr": "اِشْرَبْ",
+        "fiil_mudhari": "يَشْرَبُ",
+        "fiil_madhi": "شَرِبَ"
+    },
+    {
+        "arti": "Makan",
+        "fiil_amr": "كُلْ",
+        "fiil_mudhari": "يَأْكُلُ",
+        "fiil_madhi": "أَكَلَ"
+    },
+    {
+        "arti": "Pergi",
+        "fiil_amr": "اِذْهَبْ",
+        "fiil_mudhari": "يَذْهَبُ",
+        "fiil_madhi": "ذَهَبَ"
+    },
+    {
+        "arti": "Duduk",
+        "fiil_amr": "اِجْلِسْ",
+        "fiil_mudhari": "يَجْلِسُ",
+        "fiil_madhi": "جَلَسَ"
+    },
+    {
+        "arti": "Berdiri",
+        "fiil_amr": "قُمْ",
+        "fiil_mudhari": "يَقُومُ",
+        "fiil_madhi": "قَامَ"
+    },
+    {
+        "arti": "Masuk",
+        "fiil_amr": "اُدْخُلْ",
+        "fiil_mudhari": "يَدْخُلُ",
+        "fiil_madhi": "دَخَلَ"
+    },
+    {
+        "arti": "Keluar",
+        "fiil_amr": "اُخْرُجْ",
+        "fiil_mudhari": "يَخْرُجُ",
+        "fiil_madhi": "خَرَجَ"
+    },
+    {
+        "arti": "Belajar",
+        "fiil_amr": "اُدْرُسْ",
+        "fiil_mudhari": "يَدْرُسُ",
+        "fiil_madhi": "دَرَسَ"
+    }
+]

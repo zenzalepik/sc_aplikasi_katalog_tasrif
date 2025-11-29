@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Katalog Tasrif - Fi'il Arab</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            direction: rtl;
+        }
+
+        .tab-active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 min-h-screen flex flex-col items-center p-4 sm:p-6">
+
+    <!-- Header -->
+    <div class="text-center mb-8 fade-in">
+        <h1 class="text-4xl sm:text-5xl font-bold text-white mb-2 drop-shadow-2xl">📖 Katalog Tasrif</h1>
+        <p class="text-white text-opacity-90 text-sm sm:text-base">Daftar Fi'il Arab (Kata Kerja Bahasa Arab)</p>
+    </div>
+
+    <!-- Search Box -->
+    <div class="w-full max-w-4xl mb-6 fade-in">
+        <input type="text" id="search-input" placeholder="🔍 Cari kata kerja dari semua data (contoh: menulis, قرأ)..."
+            class="w-full px-6 py-3 rounded-xl shadow-lg border-2 border-white border-opacity-30 focus:outline-none focus:ring-4 focus:ring-purple-300 transition-all" />
+    </div>
+
+    <!-- Tabs (Hidden saat search aktif) -->
+    <div id="tabs-container" class="flex space-x-3 sm:space-x-4 mb-6 fade-in">
+        <button id="tab1"
+            class="tab-button px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-indigo-600 font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+            Tab 1
+        </button>
+        <button id="tab2"
+            class="tab-button px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-indigo-600 font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+            Tab 2
+        </button>
+    </div>
+
+    <!-- Search Info (Tampil saat search aktif) -->
+    <div id="search-info" class="mb-4 text-white text-sm hidden">
+        <p>🔍 Menampilkan hasil pencarian dari semua data</p>
+    </div>
+
+    <!-- Table Container -->
+    <div
+        class="bg-white bg-opacity-95 backdrop-blur-sm rounded-2xl shadow-2xl w-full max-w-5xl overflow-hidden fade-in">
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-center border-collapse">
+                <thead class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+                    <tr>
+                        <th class="py-4 px-3 font-semibold text-sm sm:text-base w-16">No</th>
+                        <th class="py-4 px-4 font-semibold text-sm sm:text-base">Arti</th>
+                        <th class="py-4 px-4 font-semibold text-sm sm:text-base">Fi'il Amr<br /><span
+                                class="text-xs opacity-80">(Perintah)</span></th>
+                        <th class="py-4 px-4 font-semibold text-sm sm:text-base">Fi'il Muḍhāri'<br /><span
+                                class="text-xs opacity-80">(Sekarang)</span></th>
+                        <th class="py-4 px-4 font-semibold text-sm sm:text-base">Fi'il Māḍī<br /><span
+                                class="text-xs opacity-80">(Lampau)</span></th>
+                    </tr>
+                </thead>
+                <tbody id="table-body" class="divide-y divide-gray-200">
+                    <!-- Loading state -->
+                    <tr id="loading-row">
+                        <td colspan="5" class="py-12 text-gray-400">
+                            <div class="flex flex-col items-center justify-center">
+                                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mb-3">
+                                </div>
+                                <p>Memuat data...</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-8 text-white text-opacity-80 text-sm text-center fade-in">
+        <p>© 2025 Aplikasi Katalog Tasrif | Belajar Bahasa Arab</p>
+    </div>
+
+    <!-- Script -->
+    <script>
+        let allData = {}; // Menyimpan semua data dari semua tab
+        let currentTab = 'tab1';
+        let isSearching = false;
+
+        // Load semua data dari semua file JSON
+        async function loadAllData() {
+            try {
+                const files = ['data/data-tab1.json', 'data/data-tab2.json'];
+
+                for (let i = 0; i < files.length; i++) {
+                    const response = await fetch(files[i]);
+                    const data = await response.json();
+                    allData[`tab${i + 1}`] = data;
+                }
+
+                console.log('All data loaded:', allData);
+
+                // Tampilkan Tab 1 secara default
+                showTab('tab1');
+            } catch (error) {
+                console.error('Error loading data:', error);
+                const tbody = document.getElementById("table-body");
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-12 text-red-500">
+                            ❌ Gagal memuat data. Silakan coba lagi.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function showTab(tabId) {
+            currentTab = tabId;
+            isSearching = false;
+
+            // Update tab styling
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            document.getElementById(tabId).classList.add('tab-active');
+
+            // Tampilkan tabs, sembunyikan search info
+            document.getElementById('tabs-container').classList.remove('hidden');
+            document.getElementById('search-info').classList.add('hidden');
+
+            // Render data tab
+            if (allData[tabId]) {
+                renderTable(allData[tabId]);
+            }
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById("table-body");
+
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-12 text-gray-400">
+                            🔍 Tidak ada data yang ditemukan
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = data.map((item, index) => `
+                <tr class="hover:bg-indigo-50 transition-colors duration-200" style="animation: fadeIn 0.3s ease-in ${index * 0.05}s both">
+                    <td class="py-4 px-3 text-gray-600 font-semibold">${index + 1}</td>
+                    <td class="py-4 px-4 font-medium text-gray-800">${item.arti}</td>
+                    <td class="py-4 px-4 arabic-text text-indigo-700 font-bold">${item.fiil_amr}</td>
+                    <td class="py-4 px-4 arabic-text text-green-700 font-bold">${item.fiil_mudhari}</td>
+                    <td class="py-4 px-4 arabic-text text-pink-700 font-bold">${item.fiil_madhi}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Search functionality - mencari dari SEMUA data
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+
+            if (searchTerm === '') {
+                // Kembali ke tampilan tab
+                isSearching = false;
+                document.getElementById('tabs-container').classList.remove('hidden');
+                document.getElementById('search-info').classList.add('hidden');
+                showTab(currentTab);
+                return;
+            }
+
+            // Mode search - cari dari SEMUA data
+            isSearching = true;
+
+            // Sembunyikan tabs, tampilkan search info
+            document.getElementById('tabs-container').classList.add('hidden');
+            document.getElementById('search-info').classList.remove('hidden');
+
+            // Gabungkan semua data dari semua tab
+            let combinedData = [];
+            Object.keys(allData).forEach(key => {
+                combinedData = combinedData.concat(allData[key]);
+            });
+
+            // Filter berdasarkan search term
+            const filteredData = combinedData.filter(item =>
+                item.arti.toLowerCase().includes(searchTerm) ||
+                item.fiil_amr.includes(searchTerm) ||
+                item.fiil_mudhari.includes(searchTerm) ||
+                item.fiil_madhi.includes(searchTerm)
+            );
+
+            renderTable(filteredData);
+        });
+
+        // Tab buttons
+        document.getElementById("tab1").addEventListener("click", () => {
+            searchInput.value = ''; // Clear search
+            showTab('tab1');
+        });
+
+        document.getElementById("tab2").addEventListener("click", () => {
+            searchInput.value = ''; // Clear search
+            showTab('tab2');
+        });
+
+        // Load semua data saat halaman dimuat
+        loadAllData();
+    </script>
+</body>
+
+</html>

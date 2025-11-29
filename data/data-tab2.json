@@ -1,0 +1,62 @@
+[
+    {
+        "arti": "Membuka",
+        "fiil_amr": "اِفْتَحْ",
+        "fiil_mudhari": "يَفْتَحُ",
+        "fiil_madhi": "فَتَحَ"
+    },
+    {
+        "arti": "Menutup",
+        "fiil_amr": "اُغْلِقْ",
+        "fiil_mudhari": "يُغْلِقُ",
+        "fiil_madhi": "أَغْلَقَ"
+    },
+    {
+        "arti": "Mengetuk",
+        "fiil_amr": "اِقْرَعْ",
+        "fiil_mudhari": "يَقْرَعُ",
+        "fiil_madhi": "قَرَعَ"
+    },
+    {
+        "arti": "Menjawab",
+        "fiil_amr": "أَجِبْ",
+        "fiil_mudhari": "يُجِيبُ",
+        "fiil_madhi": "أَجَابَ"
+    },
+    {
+        "arti": "Bertanya",
+        "fiil_amr": "اِسْأَلْ",
+        "fiil_mudhari": "يَسْأَلُ",
+        "fiil_madhi": "سَأَلَ"
+    },
+    {
+        "arti": "Membawa",
+        "fiil_amr": "اِحْمِلْ",
+        "fiil_mudhari": "يَحْمِلُ",
+        "fiil_madhi": "حَمَلَ"
+    },
+    {
+        "arti": "Meletakkan",
+        "fiil_amr": "ضَعْ",
+        "fiil_mudhari": "يَضَعُ",
+        "fiil_madhi": "وَضَعَ"
+    },
+    {
+        "arti": "Membeli",
+        "fiil_amr": "اِشْتَرِ",
+        "fiil_mudhari": "يَشْتَرِي",
+        "fiil_madhi": "اِشْتَرَى"
+    },
+    {
+        "arti": "Menjual",
+        "fiil_amr": "بِعْ",
+        "fiil_mudhari": "يَبِيعُ",
+        "fiil_madhi": "بَاعَ"
+    },
+    {
+        "arti": "Bangun (tidur)",
+        "fiil_amr": "اِسْتَيْقِظْ",
+        "fiil_mudhari": "يَسْتَيْقِظُ",
+        "fiil_madhi": "اِسْتَيْقَظَ"
+    }
+]
